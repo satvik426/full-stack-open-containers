@@ -1,0 +1,47 @@
+$ docker exec -it 7f6e33bfa39528b0c164e43a6f39a2908f0342705477790408b2d04894b7c1ba mongosh -u root -p example
+> show dbs
+admin         100.00 KiB
+config         12.00 KiB
+local          40.00 KiB
+the_database   40.00 KiB
+> use the_database
+> show collections
+[ 'todos' ]
+> db.todos.find({})
+[
+  {
+    _id: ObjectId('6b2bdfb943e0188a1a1fa5fc'),
+    text: 'Write code',
+    done: true
+  },
+  {
+    _id: ObjectId('6b2bdfb943e0188a1a1fa5fd'),
+    text: 'Learn about containers',
+    done: false
+  }
+]
+> db.todos.insertOne({ text: "Increase the number of tools in my tool belt", done: false })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b2bdfc115dff0084f2c4ce1')
+}
+> db.todos.find({})
+[
+  {
+    _id: ObjectId('6b2bdfb943e0188a1a1fa5fc'),
+    text: 'Write code',
+    done: true
+  },
+  {
+    _id: ObjectId('6b2bdfb943e0188a1a1fa5fd'),
+    text: 'Learn about containers',
+    done: false
+  },
+  {
+    _id: ObjectId('6b2bdfc115dff0084f2c4ce1'),
+    text: 'Increase the number of tools in my tool belt',
+    done: false
+  }
+]
+$ curl -s http://localhost:8080/api/todos
+[{"_id":"6b2bdfb943e0188a1a1fa5fc","text":"Write code","done":true},{"_id":"6b2bdfb943e0188a1a1fa5fd","text":"Learn about containers","done":false},{"_id":"6b2bdfc115dff0084f2c4ce1","text":"Increase the number of tools in my tool belt","done":false}]

@@ -1,0 +1,20 @@
+$ curl -s -X POST -H 'Content-Type: application/json' -d '{"text":"Redis check"}' http://localhost:8080/api/todos
+{"text":"Redis check","done":false,"_id":"6b2bdfc19f3db607d6cd8422","__v":0}
+$ docker exec a4e2770a1c0d2aef78f26261b007348f87dd30a8dc46cf99c615791f3d908293 redis-cli KEYS '*'
+added_todos
+$ docker exec a4e2770a1c0d2aef78f26261b007348f87dd30a8dc46cf99c615791f3d908293 redis-cli GET added_todos
+1
+$ docker exec a4e2770a1c0d2aef78f26261b007348f87dd30a8dc46cf99c615791f3d908293 redis-cli SET added_todos 9001
+OK
+$ curl -s http://localhost:8080/api/statistics
+{"added_todos":9001}
+$ curl -s -X POST -H 'Content-Type: application/json' -d '{"text":"After 9001"}' http://localhost:8080/api/todos
+{"text":"After 9001","done":false,"_id":"6b2bdfc19f3db607d6cd8424","__v":0}
+$ docker exec a4e2770a1c0d2aef78f26261b007348f87dd30a8dc46cf99c615791f3d908293 redis-cli GET added_todos
+9002
+$ docker exec a4e2770a1c0d2aef78f26261b007348f87dd30a8dc46cf99c615791f3d908293 redis-cli DEL added_todos
+1
+$ curl -s -X POST -H 'Content-Type: application/json' -d '{"text":"After DEL"}' http://localhost:8080/api/todos
+{"text":"After DEL","done":false,"_id":"6b2bdfc29f3db607d6cd8426","__v":0}
+$ docker exec a4e2770a1c0d2aef78f26261b007348f87dd30a8dc46cf99c615791f3d908293 redis-cli GET added_todos
+1
