@@ -1,0 +1,15 @@
+﻿HTTP/1.1 301 Moved Permanently
+Server: nginx/1.24.0
+Date: Wed, 23 Dec 2026 14:47:11 GMT
+Content-Type: text/html
+Content-Length: 169
+Connection: keep-alive
+Location: https://helsinki.fi/
+
+<html>
+<head><title>301 Moved Permanently</title></head>
+<body>
+<center><h1>301 Moved Permanently</h1></center>
+<hr><center>nginx/1.24.0</center>
+</body>
+</html>
